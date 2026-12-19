@@ -9,13 +9,15 @@ python -m venv .venv && source .venv/bin/activate   # ویندوز: .venv\Script
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
+قبل از اجرا رمز ورود را تنظیم کنید (ویندوز: `set ACCESS_PASSWORD=1234`، مک/لینوکس: `export ACCESS_PASSWORD=1234`).
 آدرس: http://127.0.0.1:8000
 
 ## انتشار آنلاین (Render)
 1. ریپو را روی GitHub (Private) آپلود کنید.
 2. در render.com وارد شوید ← New ← **Blueprint** ← ریپو را انتخاب کنید (فایل `render.yaml` همه‌چیز را تنظیم می‌کند).
-3. بعد از چند دقیقه یک آدرس `.onrender.com` می‌گیرید.
-4. بعداً: Settings ← Custom Domains ← دامنه‌ی خودتان.
+3. در مرحله‌ی ساخت، مقدار **ACCESS_PASSWORD** (رمز ورود به سایت) را وارد کنید. رمز را هرگز داخل کد یا گیت‌هاب ننویسید.
+4. بعد از چند دقیقه یک آدرس `.onrender.com` می‌گیرید.
+5. بعداً: Settings ← Custom Domains ← دامنه‌ی خودتان.
 
 ## اجرا روی هر سرور (VPS)
 ```

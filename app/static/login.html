@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورود | Business Dashboard</title>
+<link rel="icon" href="/static/logo-mark.png">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Tahoma,"Vazirmatn",sans-serif;
+    background:radial-gradient(circle at 50% 30%,#2a3b78,#0d1426 70%);color:#fff}
+  form{width:min(360px,90vw);text-align:center;display:flex;flex-direction:column;gap:14px}
+  img{width:min(260px,70%);margin:0 auto 6px}
+  p{margin:0;color:#aeb8d6}
+  input{padding:13px;border-radius:12px;border:1px solid #ffffff30;background:#ffffff12;color:#fff;font:inherit;text-align:center;direction:ltr}
+  input::placeholder{color:#8d97b5}
+  button{padding:13px;border:0;border-radius:12px;background:linear-gradient(90deg,#4f7cff,#7a5cff);color:#fff;font:inherit;cursor:pointer}
+  .err{color:#ff8fa3;min-height:1.2em;font-size:.9rem}
+  small{direction:ltr;letter-spacing:.14em;font-size:.7rem;color:#8d97b5;font-weight:300}
+</style>
+</head>
+<body>
+<form method="post" action="/login">
+  <img src="/static/logo.png" alt="Business Dashboard">
+  <p>برای ورود رمز را وارد کنید</p>
+  <input type="password" name="password" placeholder="Password" autofocus required autocomplete="current-password">
+  <button>ورود</button>
+  <div class="err" id="err"></div>
+  <small>Design by Ali Nematian</small>
+</form>
+<script>
+  const e = new URLSearchParams(location.search).get("e");
+  if (e) document.getElementById("err").textContent = e === "2" ? "تلاش‌های زیاد. چند دقیقه بعد دوباره امتحان کنید." : "رمز اشتباه است.";
+</script>
+</body>
+</html>
