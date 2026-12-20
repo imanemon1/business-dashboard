@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Dashboard</title>
+<link rel="icon" href="logo-mark.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- صفحه‌ی ورود با لوگو: فایل static/logo.png را جایگزین کنید -->
+<div id="splash">
+  <img class="logo" src="logo.png" alt="Business Dashboard">
+  <p>فروشت رو ببین، هدفت رو بزن</p>
+  <div class="ld"><i></i></div>
+  <small class="credit">Design by Ali Nematian</small>
+</div>
+
+<div id="app">
+  <aside>
+    <div class="brand"><img src="logo-mark.png" alt=""><span>Business Dashboard</span></div>
+    <nav id="nav">
+      <button data-p="overview" class="on">📊 نمای کلی</button>
+      <button data-p="items">📦 اقلام فروش</button>
+      <button data-p="targets">🎯 هدف‌گذاری</button>
+      <button data-p="upload">⬆️ بارگذاری اکسل</button>
+    </nav>
+    <small class="credit side">Design by Ali Nematian</small>
+  </aside>
+
+  <div class="main">
+    <div class="top">
+      <h2 id="title">نمای کلی</h2>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span id="badge" class="badge">داده نمایشی</span>
+        <button class="btn" data-go="upload">بارگذاری اکسل</button>
+      </div>
+    </div>
+
+    <section id="p-overview">
+      <div id="kpis" class="kpis"></div>
+      <div class="grid2">
+        <div class="panel ringbox"><h3>پیشرفت تا هدف</h3>
+          <div class="ring" id="ring"><span id="rp">۰٪</span></div>
+          <div class="mute" id="rtext"></div>
+          <div style="display:flex;gap:8px"><input id="target" inputmode="numeric" placeholder="هدف فروش (ریال)"><button class="btn ghost" id="setT">ثبت</button></div>
+        </div>
+        <div class="panel"><h3>روند ماهانه</h3><canvas id="monthChart" height="130"></canvas></div>
+      </div>
+      <div class="panel"><h3>۱۰ قلم پرفروش</h3><canvas id="topChart" height="90"></canvas></div>
+    </section>
+
+    <section id="p-items" hidden>
+      <div class="panel">
+        <div class="tools">
+          <input id="q" placeholder="جستجوی کالا…">
+          <select id="sort"><option value="amount">بیشترین مبلغ</option><option value="qty">بیشترین تعداد</option><option value="orders">بیشترین سفارش</option></select>
+        </div>
+        <div class="scroll"><table><thead><tr><th>#</th><th>کالا</th><th>مبلغ</th><th>تعداد</th><th>سفارش</th><th>سهم از فروش</th></tr></thead><tbody id="rows"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="p-targets" hidden>
+      <div class="panel soon"><h3>🎯 هدف‌گذاری</h3>تارگت جدا برای هر قلم، هر ماه و هر فروشنده — در مرحله‌ی بعد با هم طراحی می‌کنیم.</div>
+    </section>
+
+    <section id="p-upload" hidden>
+      <form id="form" class="panel drop">
+        <h3>اکسل اقلام فروش حسابداری را انتخاب کنید</h3>
+        <p class="mute">در نسخه‌ی نمایشی بارگذاری اکسل غیرفعال است. در نسخه‌ی اصلی، تحلیل روی سرور انجام می‌شود.</p>
+        <input type="file" id="file" disabled>
+        <button class="btn" disabled>تحلیل</button>
+        <p id="msg"></p>
+        <p><button type="button" class="btn ghost" id="backDemo">بازگشت به داده نمایشی</button></p>
+      </form>
+    </section>
+    <footer class="credit foot">Design by Ali Nematian</footer>
+  </div>
+</div>
+
+<div id="tabbar">
+  <button data-p="overview" class="on">📊<br>نمای کلی</button>
+  <button data-p="items">📦<br>اقلام</button>
+  <button data-p="targets">🎯<br>هدف</button>
+  <button data-p="upload">⬆️<br>بارگذاری</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
