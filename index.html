@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Business Dashboard</title>
 <link rel="icon" href="logo-mark.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#121a30">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Dashboard">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,7 +30,7 @@
       <button data-p="overview" class="on">📊 نمای کلی</button>
       <button data-p="items">📦 اقلام فروش</button>
       <button data-p="targets">🎯 هدف‌گذاری</button>
-      <button data-p="upload">⬆️ بارگذاری اکسل</button>
+      <button data-p="settings">⚙️ تنظیمات</button>
     </nav>
     <small class="credit side">Design by Ali Nematian</small>
   </aside>
@@ -33,7 +40,7 @@
       <h2 id="title">نمای کلی</h2>
       <div style="display:flex;gap:10px;align-items:center">
         <span id="badge" class="badge">داده نمایشی</span>
-        <button class="btn" data-go="upload">بارگذاری اکسل</button>
+        <button class="btn" data-go="settings">بارگذاری اکسل</button>
       </div>
     </div>
 
@@ -64,7 +71,7 @@
       <div class="panel soon"><h3>🎯 هدف‌گذاری</h3>تارگت جدا برای هر قلم، هر ماه و هر فروشنده — در مرحله‌ی بعد با هم طراحی می‌کنیم.</div>
     </section>
 
-    <section id="p-upload" hidden>
+    <section id="p-settings" hidden>
       <form id="form" class="panel drop">
         <h3>اکسل اقلام فروش حسابداری را انتخاب کنید</h3>
         <p class="mute">در نسخه‌ی نمایشی بارگذاری اکسل غیرفعال است. در نسخه‌ی اصلی، تحلیل روی سرور انجام می‌شود.</p>
@@ -73,6 +80,16 @@
         <p id="msg"></p>
         <p><button type="button" class="btn ghost" id="backDemo">بازگشت به داده نمایشی</button></p>
       </form>
+      <div class="panel" id="installBox">
+        <h3>📲 نصب به‌عنوان برنامه</h3>
+        <p class="mute" id="installState">داشبورد را مثل یک برنامه روی گوشی یا لپ‌تاپ نصب کنید و با آیکونش باز کنید.</p>
+        <button class="btn" id="installBtn" hidden>نصب برنامه</button>
+        <ul class="steps">
+          <li><b>آیفون (Safari):</b> دکمه‌ی اشتراک‌گذاری ← Add to Home Screen</li>
+          <li><b>اندروید (Chrome):</b> منوی ⋮ ← Install app</li>
+          <li><b>لپ‌تاپ (Chrome یا Edge):</b> آیکون نصب در نوار آدرس، یا منوی ⋮ ← Install</li>
+        </ul>
+      </div>
     </section>
     <footer class="credit foot">Design by Ali Nematian</footer>
   </div>
@@ -82,7 +99,7 @@
   <button data-p="overview" class="on">📊<br>نمای کلی</button>
   <button data-p="items">📦<br>اقلام</button>
   <button data-p="targets">🎯<br>هدف</button>
-  <button data-p="upload">⬆️<br>بارگذاری</button>
+  <button data-p="settings">⚙️<br>تنظیمات</button>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>

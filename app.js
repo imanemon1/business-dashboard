@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const fa = (n) => Math.round(n).toLocaleString("fa-IR");
-const TITLES = { overview: "نمای کلی", items: "اقلام فروش", targets: "هدف‌گذاری", upload: "بارگذاری اکسل" };
+const TITLES = { overview: "نمای کلی", items: "اقلام فروش", targets: "هدف‌گذاری", settings: "تنظیمات" };
 let data = null, charts = {}, uploaded = null, target = null;
 
 /* splash */
@@ -69,3 +69,15 @@ function chart(id, type, labels, vals) {
     options: { plugins: { legend: { display: false } } } });
 }
 load();
+
+/* PWA: نصب به‌عنوان برنامه */
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+let deferredInstall = null;
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+if (standalone) { $("installState").textContent = "برنامه نصب شده و در حال اجراست ✅"; document.querySelector(".steps").hidden = true; }
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; $("installBtn").hidden = false; });
+$("installBtn").addEventListener("click", async () => {
+  if (!deferredInstall) return;
+  deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; $("installBtn").hidden = true;
+});
+window.addEventListener("appinstalled", () => { $("installState").textContent = "برنامه نصب شد ✅"; $("installBtn").hidden = true; });

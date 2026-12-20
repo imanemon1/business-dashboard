@@ -66,3 +66,6 @@ aside .credit.side{margin-top:auto;text-align:center;padding:10px 0}
 .foot{display:none;text-align:center;padding:18px 0 4px;color:var(--mute)}
 @media(max-width:820px){.foot{display:block}}
 .brand span{font-size:.85rem;direction:ltr}
+
+.steps{margin:12px 0 0;padding:0 20px;color:var(--mute);line-height:2;font-size:.9rem}
+#installBtn{margin-top:4px}
