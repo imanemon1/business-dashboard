@@ -37,6 +37,7 @@ nav button{background:none;border:0;color:inherit;text-align:right}nav button.on
 nav .set{margin-top:auto;border-top:1px solid #ffffff26;border-radius:0 0 12px 12px}
 .credit{display:block;text-align:center;font-size:12px;opacity:.6;margin-top:12px}
 #back{position:fixed;inset:0;background:#0a0f1e80;z-index:10}
+.when{border:1px solid #ffffff26;border-radius:14px;padding:12px;margin-bottom:14px;text-align:center}.when select{width:100%;margin-top:10px;color:#1c2135}
 #splash{position:fixed;inset:0;z-index:20;background:#121a30;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}#splash img{width:180px;max-width:60%}
 </style>
 </head>
@@ -44,6 +45,7 @@ nav .set{margin-top:auto;border-top:1px solid #ffffff26;border-radius:0 0 12px 1
 <div id="splash"><img src="logo.png" alt="Business Dashboard"><p>فروشت رو ببین، هدفت رو بزن</p><small class="credit">Design by Ali Nematian</small></div>
 <aside id="side">
   <div class="brand"><img src="logo-mark.png" alt=""><span>Business Dashboard</span></div>
+  <div class="when"><div id="today"></div><select id="month" aria-label="انتخاب ماه"></select></div>
   <nav id="nav">
     <button data-p="overview" class="on">📊 نمای کلی</button>
     <button data-p="customers">👥 همه مشتریان</button>
@@ -56,13 +58,12 @@ nav .set{margin-top:auto;border-top:1px solid #ffffff26;border-radius:0 0 12px 1
 </aside>
 <div id="back" hidden></div>
 <header>
-  <div class="head"><button id="menuBtn" aria-label="منو">☰</button><div><h2 id="title">نمای کلی</h2><div class="mute" id="today"></div></div></div>
+  <div class="head"><button id="menuBtn" aria-label="منو">☰</button><div><h2 id="title">نمای کلی</h2></div></div>
   <span class="badge">داده نمایشی</span>
 </header>
 <main>
 <section id="overview">
-  <select id="month" aria-label="انتخاب ماه"></select>
-  <div class="card" id="sales" style="margin-top:12px"></div>
+  <div class="card" id="sales"></div>
   <div class="card"><h3>وضعیت مشتریان (۳۰ روز گذشته)</h3><div class="grid" id="stats"></div><div class="mute" id="rule" style="margin-top:10px"></div><div id="stList"></div></div>
 </section>
 <section id="customers" hidden></section>
@@ -183,7 +184,7 @@ document.addEventListener('click',e=>{
   if(d.ok){F[d.ok].ok=true;save();followup()}
 });
 $('#month').innerHTML=M.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
-$('#month').value=T.month;$('#month').onchange=sales;
+$('#month').value=T.month;$('#month').onchange=()=>{$('nav [data-p=overview]').click()};
 $('#today').textContent=NOW.toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 setInterval(()=>{if(new Date().toDateString()!==NOW.toDateString())location.reload()},60000);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('#install').hidden=false;$('#install').onclick=()=>e.prompt()});
